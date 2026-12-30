@@ -1,5 +1,7 @@
 # orberad-planner
 
+<img src="docs/orberad.svg" align="right" width="72" alt="The logo of Orberad">
+
 A plugin of [Orberad](https://github.com/Vasissualiyp/orberad): your agenda, calendar and tasks beside your
 agents, with items pinned to the groups they belong to.
 
