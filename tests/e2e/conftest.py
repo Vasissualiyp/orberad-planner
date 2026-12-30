@@ -8,7 +8,7 @@ import sys
 from pathlib import Path
 
 import pytest
-from agentctl_core.testing import browser, plugins, web
+from orberad.testing import browser, plugins, web
 
 pytest.importorskip("playwright.sync_api")
 
@@ -17,7 +17,7 @@ sys.path.insert(0, str(Path(__file__).parent))  # for `ui`, under --import-mode=
 import ui
 
 ROOT = Path(__file__).resolve().parents[2]
-STANDIN = "actl_planner.testing.standin:CONTRIBUTOR"
+STANDIN = "orberad_planner.testing.standin:CONTRIBUTOR"
 
 
 def pytest_collection_modifyitems(items):
@@ -60,10 +60,10 @@ class Server:
 def _serve(tmp_path, fake_state, **extra):
     home = plugins.home_with(ROOT, tmp_path / "server")
     env = {
-        "ACTL_HOME": str(home),
-        "ACTL_CONTRIB": STANDIN,
-        "ACTL_PLANNER_FAKE_STATE": str(fake_state),
-        "ACTL_PLANNER_FAKE_NOW": ui.NOW,
+        "ORBERAD_HOME": str(home),
+        "ORBERAD_CONTRIB": STANDIN,
+        "ORBERAD_PLANNER_FAKE_STATE": str(fake_state),
+        "ORBERAD_PLANNER_FAKE_NOW": ui.NOW,
         **extra,
     }
     return web.ServerProcess("--fixture", "--seed", "0", env=env)
@@ -71,7 +71,7 @@ def _serve(tmp_path, fake_state, **extra):
 
 @pytest.fixture
 def server(tmp_path, fake_state, monkeypatch):
-    monkeypatch.setenv("ACTL_HOME", str(tmp_path / "server"))
+    monkeypatch.setenv("ORBERAD_HOME", str(tmp_path / "server"))
     with _serve(tmp_path, fake_state) as running:
         yield Server(running, fake_state)
 
@@ -79,8 +79,8 @@ def server(tmp_path, fake_state, monkeypatch):
 @pytest.fixture
 def bare_server(tmp_path, fake_state, monkeypatch):
     """No assistant is connected."""
-    monkeypatch.setenv("ACTL_HOME", str(tmp_path / "server"))
-    with _serve(tmp_path, fake_state, ACTL_PLANNER_STANDIN="off") as running:
+    monkeypatch.setenv("ORBERAD_HOME", str(tmp_path / "server"))
+    with _serve(tmp_path, fake_state, ORBERAD_PLANNER_STANDIN="off") as running:
         yield Server(running, fake_state)
 
 

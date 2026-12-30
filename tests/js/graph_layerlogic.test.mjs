@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import * as L from '../../src/actl_planner/static/graph/layerlogic.js';
+import * as L from '../../src/orberad_planner/static/graph/layerlogic.js';
 
 const NOW = Date.parse('2030-03-18T14:00:00Z');
 const H = 3600e3;

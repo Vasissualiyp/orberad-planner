@@ -2,8 +2,8 @@ process.env.TZ = 'Europe/Berlin';
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
-import { layoutDay } from '../../src/actl_planner/static/cal/layout.js';
-import { eventsByDay } from '../../src/actl_planner/static/lib/time.js';
+import { layoutDay } from '../../src/orberad_planner/static/cal/layout.js';
+import { eventsByDay } from '../../src/orberad_planner/static/lib/time.js';
 
 const at = (d, t) => `${d}T${t}+01:00`;
 const lay = (events, day = '2030-03-18') => layoutDay(eventsByDay(events, [day]).get(day), day);

@@ -2,7 +2,7 @@ process.env.TZ = 'Europe/Berlin';
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
-import * as M from '../../src/actl_planner/static/cal/movelogic.js';
+import * as M from '../../src/orberad_planner/static/cal/movelogic.js';
 
 const local = (d, t) => new Date(`${d}T${t}`).toISOString().replace('.000Z', 'Z');
 const timed = {

@@ -2,7 +2,7 @@ import time
 
 import pytest
 
-from actl_planner.testing.standin import Error, StandinClient
+from orberad_planner.testing.standin import Error, StandinClient
 
 
 def test_modes(standin):

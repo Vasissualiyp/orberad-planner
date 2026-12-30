@@ -8,8 +8,8 @@ from pathlib import Path
 
 import pytest
 import ui
-from agentctl_core.testing import plugins, web
 from graphui import DEMO, graph, pill, pin
+from orberad.testing import plugins, web
 from playwright.sync_api import expect
 
 from conftest import ROOT, STANDIN, Server
@@ -25,13 +25,13 @@ license = "AGPL-3.0-or-later"
 core = ">=1.13,<2"
 planner = ">=0.1,<1"
 [entry]
-python = "actl_papers:contributor"
+python = "orberad_papers:contributor"
 """
 
 CONTRIBUTOR = """
 from pathlib import Path
 
-from agentctl_core.kernel.contrib import AssetBundle
+from orberad.kernel.contrib import AssetBundle
 
 
 class Contributor:
@@ -41,7 +41,7 @@ class Contributor:
     optional = ()
 
     def register(self, api):
-        from actl_planner.links.kinds import ItemKind
+        from orberad_planner.links.kinds import ItemKind
 
         def resolve(ids):
             return {i: {"title": "Paper " + i, "when": None, "state": "ok"} for i in ids}
@@ -109,8 +109,8 @@ export function register(sdk) {
 def tree(root: Path) -> Path:
     files = {
         "plugin.toml": MANIFEST,
-        "src/actl_papers/__init__.py": CONTRIBUTOR,
-        "src/actl_papers/static/index.js": SCRIPT,
+        "src/orberad_papers/__init__.py": CONTRIBUTOR,
+        "src/orberad_papers/static/index.js": SCRIPT,
     }
     for name, text in files.items():
         path = root / name
@@ -122,12 +122,12 @@ def tree(root: Path) -> Path:
 @pytest.fixture
 def both(tmp_path, fake_state, monkeypatch):
     home = plugins.home_with([ROOT, tree(tmp_path / "papers")], tmp_path / "both")
-    monkeypatch.setenv("ACTL_HOME", str(home))
+    monkeypatch.setenv("ORBERAD_HOME", str(home))
     env = {
-        "ACTL_HOME": str(home),
-        "ACTL_CONTRIB": STANDIN,
-        "ACTL_PLANNER_FAKE_STATE": str(fake_state),
-        "ACTL_PLANNER_FAKE_NOW": ui.NOW,
+        "ORBERAD_HOME": str(home),
+        "ORBERAD_CONTRIB": STANDIN,
+        "ORBERAD_PLANNER_FAKE_STATE": str(fake_state),
+        "ORBERAD_PLANNER_FAKE_NOW": ui.NOW,
     }
     with web.ServerProcess("--fixture", "--seed", "0", env=env) as running:
         yield Server(running, fake_state)

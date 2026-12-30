@@ -72,7 +72,7 @@ def test_without_an_assistant_there_is_a_hint(bare_server, name, size):
 
 def test_a_viewer_gets_no_planner(server):
     reply = server.http.post("/api/pair", {"via": "click", "viewer": True}).json()
-    from agentctl_core.testing import browser
+    from orberad.testing import browser
 
     with browser.browser_page(viewport=ui.DESKTOP) as page:
         watch = browser.watch_console(page)

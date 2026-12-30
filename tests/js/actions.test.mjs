@@ -1,8 +1,8 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
-import { offerUndo } from '../../src/actl_planner/static/page/actions.js';
-import { chipText } from '../../src/actl_planner/static/agent/chips.js';
+import { offerUndo } from '../../src/orberad_planner/static/page/actions.js';
+import { chipText } from '../../src/orberad_planner/static/agent/chips.js';
 
 function fakeCtx() {
   const seen = { pushed: [], toasts: [] };

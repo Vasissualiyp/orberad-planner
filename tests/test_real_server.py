@@ -11,13 +11,13 @@ import time
 from pathlib import Path
 
 import pytest
-from agentctl_core.agents import records
-from agentctl_core.testing import plugins, web
+from orberad.agents import records
+from orberad.testing import plugins, web
 
 from process_helpers import Mcp, wait_for
 
 ROOT = Path(__file__).resolve().parents[1]
-AGENT_NEW = (sys.executable, "-P", "-m", "agentctl_core", "new", "--json", "-k", "fake", "-C")
+AGENT_NEW = (sys.executable, "-P", "-m", "orberad", "new", "--json", "-k", "fake", "-C")
 BASE = "/api/x/planner/"
 REFUSAL = (
     "Only items a person gave to this agent on this machine can be read. An agent started "
@@ -28,12 +28,12 @@ REFUSAL = (
 @pytest.fixture
 def server(bridge_tree, real_tmux_bin, fake_state, request, tmp_path, monkeypatch):
     fake_bridge = request.getfixturevalue("fake_bridge")  # there only with the bridge
-    fake_bridge.area("tasks", "actl_planner.testing.fake_tasks")
-    fake_bridge.area("cal", "actl_planner.testing.fake_cal")
-    home = plugins.home_with([ROOT, bridge_tree], tmp_path / "actl-server")
+    fake_bridge.area("tasks", "orberad_planner.testing.fake_tasks")
+    fake_bridge.area("cal", "orberad_planner.testing.fake_cal")
+    home = plugins.home_with([ROOT, bridge_tree], tmp_path / "orberad-server")
     fake_bridge.write_config(home)
-    env = {"ACTL_HOME": str(home)}
-    monkeypatch.setenv("ACTL_HOME", str(home))
+    env = {"ORBERAD_HOME": str(home)}
+    monkeypatch.setenv("ORBERAD_HOME", str(home))
     with web.ServerProcess(env=env) as running:
         running.http = web.pair(running.url, running.pair_link)
         running.env = env
@@ -161,7 +161,7 @@ def _ask_the_tools(env: dict, ref: str, other: str) -> None:
 def _new_by_an_agent(env: dict, by: str, *words: str) -> subprocess.CompletedProcess:
     return subprocess.run(
         [*AGENT_NEW, *words, "hi"],
-        env={**os.environ, **env, "ACTL_AGENT": by.split("/")[1]},
+        env={**os.environ, **env, "ORBERAD_AGENT": by.split("/")[1]},
         capture_output=True,
         text=True,
         timeout=60,
@@ -212,8 +212,8 @@ def _handoff_by_an_agent(env: dict, ref: str, by: str, http) -> None:
 
 def _refused_to_agents(env: dict) -> None:
     done = subprocess.run(
-        [sys.executable, "-P", "-m", "agentctl_core", "planner", "tasks", "--json"],
-        env={**os.environ, **env, "ACTL_AGENT": "fake-somebody"},
+        [sys.executable, "-P", "-m", "orberad", "planner", "tasks", "--json"],
+        env={**os.environ, **env, "ORBERAD_AGENT": "fake-somebody"},
         capture_output=True,
         text=True,
         timeout=60,

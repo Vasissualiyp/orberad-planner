@@ -6,7 +6,7 @@ import json
 
 import pytest
 
-from actl_planner.web.contrib import ROUTES
+from orberad_planner.web.contrib import ROUTES
 from web_server import BASE, Api
 
 
@@ -34,7 +34,7 @@ def test_human_routes_want_the_mark_and_every_post_the_token(api):
     for path in humans:
         reply = api.owner.post(BASE + _path(path), {})
         assert (reply.status, reply.json()["code"]) == (403, "human_only"), path
-    reply = api.owner.post(BASE + "tasks", {"via": "click"}, {"x-actl-csrf": "wrong"})
+    reply = api.owner.post(BASE + "tasks", {"via": "click"}, {"x-orberad-csrf": "wrong"})
     assert (reply.status, reply.json()["code"]) == (403, "csrf")
     assert api.client.calls == []
 
@@ -72,7 +72,7 @@ def test_source_errors(api, kind, status, code):
 
 
 def test_without_a_source(fake_state, monkeypatch):
-    monkeypatch.setenv("ACTL_PLANNER_STANDIN", "off")
+    monkeypatch.setenv("ORBERAD_PLANNER_STANDIN", "off")
     api = Api()
     try:
         for path in ("tasks", "tasks/t101", "events/e02", "agenda"):

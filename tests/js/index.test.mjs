@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
-import { register } from '../../src/actl_planner/static/index.js';
+import { register } from '../../src/orberad_planner/static/index.js';
 
 /** An sdk that only records what is added to it. */
 function sdk() {

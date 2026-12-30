@@ -4,9 +4,9 @@ import time
 
 import pytest
 
-from actl_planner.sources.base import SourceError
-from actl_planner.sources.bridge import BridgeSource
-from actl_planner.testing.standin import Error, StandinClient
+from orberad_planner.sources.base import SourceError
+from orberad_planner.sources.bridge import BridgeSource
+from orberad_planner.testing.standin import Error, StandinClient
 
 
 class Rt:

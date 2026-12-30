@@ -2,8 +2,8 @@ process.env.TZ = 'Europe/Berlin';
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
-import { buildAgenda } from '../../src/actl_planner/static/lib/agenda.js';
-import { dayStart } from '../../src/actl_planner/static/lib/time.js';
+import { buildAgenda } from '../../src/orberad_planner/static/lib/agenda.js';
+import { dayStart } from '../../src/orberad_planner/static/lib/time.js';
 
 const now = Date.parse('2030-03-18T10:00:00+01:00') / 1000;
 const events = [

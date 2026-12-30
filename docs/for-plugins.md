@@ -8,7 +8,7 @@ A source reads and writes one or both kinds without the bridge. It answers in th
 [contract.md](contract.md).
 
 ```python
-from actl_planner.sources.base import SourceError
+from orberad_planner.sources.base import SourceError
 
 
 class FileSource:
@@ -49,7 +49,7 @@ on both sides under the same name.
 Server:
 
 ```python
-from actl_planner.links.kinds import ItemKind
+from orberad_planner.links.kinds import ItemKind
 
 
 def resolve(ids):

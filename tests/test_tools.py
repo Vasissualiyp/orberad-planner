@@ -6,16 +6,16 @@ import json
 import threading
 
 import pytest
-from agentctl_core.kernel.clock import iso
-from agentctl_core.kernel.errors import NotFound, RateLimited, Refused
-from agentctl_core.mcp.identity import Caller
-from agentctl_core.model.ids import parse_ref, sid
-from agentctl_core.model.types import Actor, Agent
+from orberad.kernel.clock import iso
+from orberad.kernel.errors import NotFound, RateLimited, Refused
+from orberad.mcp.identity import Caller
+from orberad.model.ids import parse_ref, sid
+from orberad.model.types import Actor, Agent
 
-from actl_planner.links.pins import Pins
-from actl_planner.links.store import Links
-from actl_planner.testing.harness import boot_planner
-from actl_planner.tools import access, handlers
+from orberad_planner.links.pins import Pins
+from orberad_planner.links.store import Links
+from orberad_planner.testing.harness import boot_planner
+from orberad_planner.tools import access, handlers
 
 ME = "box1/fake-me"
 
@@ -43,7 +43,7 @@ def give(rt, kind: str = "task", id: str = "t101", ref: str = ME) -> None:
 
 def boot(**settings):
     boot_planner(config={"plugins": {"planner": settings}})
-    from actl_planner import runtime
+    from orberad_planner import runtime
 
     return runtime.current()
 
@@ -160,7 +160,7 @@ def test_comment_only_on_the_own_task(rt):
 
 
 def test_the_record_alone_gives_nothing(rt):
-    """`actl new --ref planner=... --origin planner` is open to agents: refs prove nothing."""
+    """`orberad new --ref planner=... --origin planner` is open to agents: refs prove nothing."""
     old = caller(value="task/bridge/t101", started_at="2000-01-01T00:00:00Z")
     assert refused(handlers.task, {"ref": "t101"}, old) == access.REFUSAL
     text = "You can only comment on a task a person gave to this agent."
@@ -198,7 +198,7 @@ def test_comment_hides_secrets_and_is_capped_by_the_hour(fake_state):
 
 @pytest.mark.parametrize("tool", [handlers.task, handlers.event, handlers.task_comment])
 def test_without_a_source(fake_state, monkeypatch, tool):
-    monkeypatch.setenv("ACTL_PLANNER_STANDIN", "off")
+    monkeypatch.setenv("ORBERAD_PLANNER_STANDIN", "off")
     boot(agent_tools=True)
     text = "The planner has no source on this machine."
     assert refused(tool, {"ref": "t101", "text": "x"}, MINE) == text

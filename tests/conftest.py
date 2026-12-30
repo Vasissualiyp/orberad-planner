@@ -15,25 +15,25 @@ ROOT = Path(__file__).resolve().parent.parent
 
 
 def _checkout() -> Path | None:
-    """The command-bridge checkout ACTL_BRIDGE names, else the one beside this clone."""
-    named = os.environ.get("ACTL_BRIDGE") or ROOT.parent / "actl-command-bridge"
+    """The command-bridge checkout ORBERAD_BRIDGE names, else the one beside this clone."""
+    named = os.environ.get("ORBERAD_BRIDGE") or ROOT.parent / "orberad-command-bridge"
     path = Path(named).expanduser().resolve()
     return path if (path / "src").is_dir() else None
 
 
 BRIDGE = _checkout()
 NO_BRIDGE = (
-    "This test needs the command-bridge plugin: clone actl-command-bridge beside this clone, "
-    "or set ACTL_BRIDGE."
+    "This test needs the command-bridge plugin: clone orberad-command-bridge beside this clone, "
+    "or set ORBERAD_BRIDGE."
 )
 sys.path[:0] = [str(t / "src") for t in (ROOT, BRIDGE) if t]
 
-pytest_plugins = ["agentctl_core.testing.isolation"]
+pytest_plugins = ["orberad.testing.isolation"]
 
-from actl_planner.testing.standin import StandinClient  # noqa: E402 - the path is set above
+from orberad_planner.testing.standin import StandinClient  # noqa: E402 - the path is set above
 
 if BRIDGE:
-    from actl_command_bridge.testing.pytest_plugin import fake_bridge  # noqa: F401
+    from orberad_command_bridge.testing.pytest_plugin import fake_bridge  # noqa: F401
 
 
 @pytest.fixture
@@ -45,8 +45,8 @@ def bridge_tree() -> Path:
 
 @pytest.fixture(autouse=True)
 def own_records(monkeypatch):
-    """Core keeps the records context of the first ACTL_HOME it saw; each test has its own."""
-    from agentctl_core.agents import records
+    """Core keeps the records context of the first ORBERAD_HOME it saw; each test has its own."""
+    from orberad.agents import records
 
     monkeypatch.setattr(records, "_current", None)
 
@@ -55,7 +55,7 @@ def own_records(monkeypatch):
 def fake_state(tmp_path, monkeypatch):
     path = tmp_path / "fake"
     path.mkdir()
-    monkeypatch.setenv("ACTL_PLANNER_FAKE_STATE", str(path))
+    monkeypatch.setenv("ORBERAD_PLANNER_FAKE_STATE", str(path))
     return path
 
 
@@ -66,7 +66,7 @@ def standin(fake_state):
 
 @pytest.fixture
 def booted(fake_state):
-    from actl_planner.testing.harness import boot_planner
+    from orberad_planner.testing.harness import boot_planner
 
     found = boot_planner()
     assert all(entry.status == "ok" for entry in found.report), found.report
@@ -75,7 +75,7 @@ def booted(fake_state):
 
 @pytest.fixture
 def rt(booted):
-    from actl_planner import runtime
+    from orberad_planner import runtime
 
     return runtime.current()
 
@@ -96,8 +96,8 @@ def bridge_kind(request, fake_state):
         return Bridge("standin", client, client.mode)
     request.getfixturevalue("bridge_tree")
     fake = request.getfixturevalue("fake_bridge")
-    fake.area("tasks", "actl_planner.testing.fake_tasks")
-    fake.area("cal", "actl_planner.testing.fake_cal")
+    fake.area("tasks", "orberad_planner.testing.fake_tasks")
+    fake.area("cal", "orberad_planner.testing.fake_cal")
     return Bridge("real", fake.client(), fake.mode)
 
 

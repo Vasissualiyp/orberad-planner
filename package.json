@@ -1,9 +1,9 @@
 {
-  "name": "actl-planner-dev",
+  "name": "orberad-planner-dev",
   "private": true,
   "type": "module",
   "license": "AGPL-3.0-or-later",
-  "description": "Development tools for the browser code of actl-planner. Nothing here is shipped.",
+  "description": "Development tools for the browser code of orberad-planner. Nothing here is shipped.",
   "devDependencies": {
     "@eslint/js": "^9.0.0",
     "eslint": "^9.0.0",

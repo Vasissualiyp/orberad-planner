@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
-import * as G from '../../src/actl_planner/static/lib/gesture.js';
+import * as G from '../../src/orberad_planner/static/lib/gesture.js';
 
 const g = (o = { holdable: true }, type = 'mouse') => {
   const k = G.createGesture(o);

@@ -2,7 +2,7 @@ process.env.TZ = 'Europe/Berlin';
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
-import * as S from '../../src/actl_planner/static/lib/tasks.js';
+import * as S from '../../src/orberad_planner/static/lib/tasks.js';
 
 const at = (iso) => Date.parse(iso) / 1000;
 const now = at('2030-03-18T14:02:00+01:00');

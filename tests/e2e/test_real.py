@@ -8,8 +8,8 @@ from pathlib import Path
 
 import pytest
 import ui
-from agentctl_core.agents import records
-from agentctl_core.testing import plugins, web
+from orberad.agents import records
+from orberad.testing import plugins, web
 from playwright.sync_api import expect
 
 from process_helpers import wait_for
@@ -32,12 +32,12 @@ class Real:
 @pytest.fixture
 def real(bridge_tree, real_tmux_bin, fake_state, request, tmp_path, monkeypatch):
     fake = request.getfixturevalue("fake_bridge")  # there only with the bridge
-    fake.area("tasks", "actl_planner.testing.fake_tasks")
-    fake.area("cal", "actl_planner.testing.fake_cal")
-    home = plugins.home_with([ROOT, bridge_tree], tmp_path / "actl-real")
+    fake.area("tasks", "orberad_planner.testing.fake_tasks")
+    fake.area("cal", "orberad_planner.testing.fake_cal")
+    home = plugins.home_with([ROOT, bridge_tree], tmp_path / "orberad-real")
     fake.write_config(home)
-    env = {"ACTL_HOME": str(home)}
-    monkeypatch.setenv("ACTL_HOME", str(home))
+    env = {"ORBERAD_HOME": str(home)}
+    monkeypatch.setenv("ORBERAD_HOME", str(home))
     with web.ServerProcess(env=env) as running:
         try:
             yield Real(running)

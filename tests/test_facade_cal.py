@@ -1,9 +1,9 @@
 import pytest
-from agentctl_core.kernel.clock import FakeClock, parse
+from orberad.kernel.clock import FakeClock, parse
 
-from actl_planner.sources.base import SourceError
-from actl_planner.testing import fake_state as state_files
-from actl_planner.testing import fixture_data
+from orberad_planner.sources.base import SourceError
+from orberad_planner.testing import fake_state as state_files
+from orberad_planner.testing import fixture_data
 
 WEEK = ("2030-03-18T00:00:00+00:00", "2030-03-25T00:00:00+00:00")
 
@@ -36,8 +36,8 @@ def test_list(data):
 
 
 def test_calendar_settings_apply(fake_state):
-    from actl_planner import runtime
-    from actl_planner.testing.harness import boot_planner
+    from orberad_planner import runtime
+    from orberad_planner.testing.harness import boot_planner
 
     planner = {"calendars": {"work": {"name": "Office"}}, "hidden_calendars": ["holidays"]}
     boot_planner(config={"plugins": {"planner": planner}})

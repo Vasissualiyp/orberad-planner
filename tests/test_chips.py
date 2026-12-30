@@ -5,10 +5,10 @@ from __future__ import annotations
 
 from dataclasses import replace
 
-from agentctl_core.model.agent import ATTENTION_STATES
+from orberad.model.agent import ATTENTION_STATES
 
-from actl_planner.links.chips import chip, chips_for, needs_you
-from actl_planner.links.store import Links
+from orberad_planner.links.chips import chip, chips_for, needs_you
+from orberad_planner.links.store import Links
 from test_kinds import backend, p2rt  # noqa: F401
 
 

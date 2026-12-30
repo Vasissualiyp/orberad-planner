@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 
-import * as T from '../../src/actl_planner/static/lib/time.js';
+import * as T from '../../src/orberad_planner/static/lib/time.js';
 
 const at = (iso) => Date.parse(iso) / 1000;
 
@@ -93,7 +93,7 @@ test('status line: an empty stale object is fresh, a filled one says since when'
 
 test('the fallback palette is the one of the server', () => {
   const shapes = readFileSync(
-    new URL('../../src/actl_planner/data/shapes.py', import.meta.url),
+    new URL('../../src/orberad_planner/data/shapes.py', import.meta.url),
     'utf8',
   );
   const block = shapes.slice(shapes.indexOf('PALETTE'));

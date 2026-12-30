@@ -24,7 +24,7 @@ def pinned(server, target: str) -> set[str]:
 
 
 def graph(page: Page, server) -> Page:
-    page.evaluate("localStorage.setItem('actl.view', JSON.stringify('graph'))")
+    page.evaluate("localStorage.setItem('orberad.view', JSON.stringify('graph'))")
     page.goto(server.url.rstrip("/") + "/app/agents")
     expect(page.locator(".graph-svg .gc").first).to_be_visible()
     return page
@@ -38,7 +38,7 @@ def pill(page: Page, item: str, target: str = DEMO):
 
 
 def zoom(page: Page) -> float:
-    return page.evaluate("JSON.parse(localStorage.getItem('actl.graph.view') || '{\"k\": 1}').k")
+    return page.evaluate("JSON.parse(localStorage.getItem('orberad.graph.view') || '{\"k\": 1}').k")
 
 
 def zoom_to(page: Page, k: float, at: str = DEMO) -> None:
@@ -51,7 +51,8 @@ def zoom_to(page: Page, k: float, at: str = DEMO) -> None:
     page.wait_for_timeout(100)
     page.mouse.wheel(0, -math.log(k / zoom(page)) / 0.0015)
     page.wait_for_function(
-        "(k) => Math.abs(JSON.parse(localStorage.getItem('actl.graph.view')).k - k) < 0.05", arg=k
+        "(k) => Math.abs(JSON.parse(localStorage.getItem('orberad.graph.view')).k - k) < 0.05",
+        arg=k,
     )
     settled(page)
 

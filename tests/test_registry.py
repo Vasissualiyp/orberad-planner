@@ -1,16 +1,16 @@
 import pytest
-from agentctl_core.kernel import boot as kernel
-from agentctl_core.kernel.config import Config
-from agentctl_core.kernel.corepoints import CorePoints
-from agentctl_core.kernel.errors import PointError
-from agentctl_core.kernel.paths import Paths
-from agentctl_core.kernel.store import JsonStore
+from orberad.kernel import boot as kernel
+from orberad.kernel.config import Config
+from orberad.kernel.corepoints import CorePoints
+from orberad.kernel.errors import PointError
+from orberad.kernel.paths import Paths
+from orberad.kernel.store import JsonStore
 
-from actl_planner import contributor, runtime
-from actl_planner.sources import registry
-from actl_planner.sources.base import SourceError, check_source
-from actl_planner.testing.harness import boot_planner
-from actl_planner.testing.standin import StandinBridge
+from orberad_planner import contributor, runtime
+from orberad_planner.sources import registry
+from orberad_planner.sources.base import SourceError, check_source
+from orberad_planner.testing.harness import boot_planner
+from orberad_planner.testing.standin import StandinBridge
 
 
 class Fake:
@@ -96,7 +96,7 @@ def test_status_of_the_bridge(booted, rt):
 
 
 def test_not_configured(fake_state, monkeypatch):
-    monkeypatch.setenv("ACTL_PLANNER_STANDIN", "off")
+    monkeypatch.setenv("ORBERAD_PLANNER_STANDIN", "off")
     boot_planner()
     status = registry.describe(runtime.current())["tasks"]
     assert not status["configured"] and status["verbs"] == []

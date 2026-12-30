@@ -1,6 +1,6 @@
 import pytest
 
-from actl_planner.data import when
+from orberad_planner.data import when
 
 
 def test_dates_are_not_instants():

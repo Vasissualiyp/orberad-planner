@@ -1,7 +1,7 @@
 import pytest
 
-from actl_planner.sources.base import SourceError
-from actl_planner.testing import fake_state as state_files
+from orberad_planner.sources.base import SourceError
+from orberad_planner.testing import fake_state as state_files
 
 
 @pytest.fixture
@@ -153,9 +153,9 @@ def test_done_comment_and_journal(data, booted):
 
 
 def test_no_source(fake_state, monkeypatch):
-    monkeypatch.setenv("ACTL_PLANNER_STANDIN", "off")
-    from actl_planner import runtime
-    from actl_planner.testing.harness import boot_planner
+    monkeypatch.setenv("ORBERAD_PLANNER_STANDIN", "off")
+    from orberad_planner import runtime
+    from orberad_planner.testing.harness import boot_planner
 
     boot_planner()
     data = runtime.current().data
@@ -183,7 +183,7 @@ def test_titles_come_from_the_cache_only(data, client):
 
 
 def test_titles_states_at_the_fixture_time(data, rt):
-    from agentctl_core.kernel.clock import FakeClock, parse
+    from orberad.kernel.clock import FakeClock, parse
 
     rt.clock = FakeClock(parse("2030-03-18T10:00:00+00:00"))
     data.task_show("t102")
@@ -193,8 +193,8 @@ def test_titles_states_at_the_fixture_time(data, rt):
 
 
 def test_an_agents_answer_with_a_secret_can_still_be_commented(rt):
-    from actl_planner.data.text import clean_block
-    from actl_planner.links.watch import sendable
+    from orberad_planner.data.text import clean_block
+    from orberad_planner.links.watch import sendable
 
     text = sendable(clean_block("done, password=hunter2hunter2", 200))
     assert "hunter2" not in rt.data.task_comment("t101", text)["comment"]["text"]

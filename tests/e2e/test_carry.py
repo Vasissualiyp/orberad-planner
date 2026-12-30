@@ -5,8 +5,8 @@ from __future__ import annotations
 
 import pytest
 import ui
-from agentctl_core.web.fixture import agent_refs
 from graphui import DEMO, DOCS, TASK, pin, pinned
+from orberad.web.fixture import agent_refs
 from playwright.sync_api import expect
 from test_calendar import REVIEW, chip, event, week
 

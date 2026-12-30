@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
-import { stateWord } from '../../src/actl_planner/static/lib/words.js';
+import { stateWord } from '../../src/orberad_planner/static/lib/words.js';
 
 test('an agent state is shown in words, never as its id', () => {
   assert.equal(

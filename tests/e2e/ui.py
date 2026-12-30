@@ -7,7 +7,7 @@ from contextlib import contextmanager
 from datetime import datetime
 from pathlib import Path
 
-from agentctl_core.testing import browser
+from orberad.testing import browser
 from playwright.sync_api import Page, expect
 
 NOW = "2030-03-18T10:00:00+00:00"

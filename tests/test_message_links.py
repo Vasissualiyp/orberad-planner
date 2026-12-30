@@ -2,11 +2,11 @@
 
 from __future__ import annotations
 
-from agentctl_core.model.types import Event
+from orberad.model.types import Event
 
-from actl_planner.links.refs import resolvers
-from actl_planner.links.store import Links
-from actl_planner.links.typed import Typed, link_message
+from orberad_planner.links.refs import resolvers
+from orberad_planner.links.store import Links
+from orberad_planner.links.typed import Typed, link_message
 
 AGENT = "box1/fake-me"
 

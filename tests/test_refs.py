@@ -3,14 +3,14 @@
 
 from __future__ import annotations
 
-from agentctl_core.kernel.boot import boot
-from agentctl_core.kernel.config import Config
-from agentctl_core.kernel.corepoints import CorePoints
-from agentctl_core.kernel.paths import Paths
+from orberad.kernel.boot import boot
+from orberad.kernel.config import Config
+from orberad.kernel.corepoints import CorePoints
+from orberad.kernel.paths import Paths
 
-from actl_planner.links import contrib
-from actl_planner.links.refs import resolvers
-from actl_planner.links.typed import Typed
+from orberad_planner.links import contrib
+from orberad_planner.links.refs import resolvers
+from orberad_planner.links.typed import Typed
 from test_kinds import FakeRuntime, backend, doc_kind, p2rt  # noqa: F401
 
 
@@ -56,7 +56,7 @@ class Documents:
 
 
 def test_contributions(tmp_path, monkeypatch):
-    monkeypatch.setenv("ACTL_HOME", str(tmp_path / "home"))
+    monkeypatch.setenv("ORBERAD_HOME", str(tmp_path / "home"))
     rt = FakeRuntime(tmp_path / "stores")
     booted = boot([CorePoints(), Parts(rt), Documents()], paths=Paths.from_env(), config=Config({}))
     assert [e.status for e in booted.report] == ["ok"] * 3, booted.report

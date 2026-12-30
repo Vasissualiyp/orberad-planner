@@ -1,5 +1,5 @@
-from actl_planner.data.agenda import due_split
-from actl_planner.data.when import parse
+from orberad_planner.data.agenda import due_split
+from orberad_planner.data.when import parse
 
 DAY = parse("2030-03-18T00:00:00+00:00")
 NOW = DAY + 10 * 3600

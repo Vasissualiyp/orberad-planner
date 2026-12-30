@@ -4,13 +4,13 @@ from __future__ import annotations
 
 from typing import Any
 
-from agentctl_core.kernel.clock import FakeClock, parse
-from agentctl_core.testing.web import InProcessServer
-from agentctl_core.web.fixture import FixtureBackend
+from orberad.kernel.clock import FakeClock, parse
+from orberad.testing.web import InProcessServer
+from orberad.web.fixture import FixtureBackend
 
-from actl_planner import contributor, runtime
-from actl_planner.testing.fixture_data import NOW
-from actl_planner.testing.standin import StandinBridge
+from orberad_planner import contributor, runtime
+from orberad_planner.testing.fixture_data import NOW
+from orberad_planner.testing.standin import StandinBridge
 
 BASE = "/api/x/planner/"
 CWD = "/home/alice/src/demo-project"

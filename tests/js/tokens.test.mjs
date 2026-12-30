@@ -1,8 +1,8 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
-import { parseRef } from '../../src/actl_planner/static/lib/api.js';
-import { token } from '../../src/actl_planner/static/lib/tokens.js';
+import { parseRef } from '../../src/orberad_planner/static/lib/api.js';
+import { token } from '../../src/orberad_planner/static/lib/tokens.js';
 
 test('the token of an item and the reference on a card', () => {
   assert.equal(token('task', 't101'), '@task:t101');

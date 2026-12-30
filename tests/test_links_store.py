@@ -4,9 +4,9 @@
 from __future__ import annotations
 
 import pytest
-from agentctl_core.kernel.errors import Conflict
+from orberad.kernel.errors import Conflict
 
-from actl_planner.links.store import CAP_AGENTS, CAP_PER_KIND, Links
+from orberad_planner.links.store import CAP_AGENTS, CAP_PER_KIND, Links
 from test_kinds import NOW, backend, p2rt  # noqa: F401
 
 A = "box1/claude-0a1b2c3d4e5f"

@@ -14,11 +14,11 @@ import types
 from datetime import datetime
 
 import pytest
-from agentctl_core.kernel import redact
-from agentctl_core.kernel.clock import FakeClock
-from agentctl_core.kernel.store import JsonStore
-from agentctl_core.kernel.text import one_line
-from agentctl_core.web.fixture import FixtureBackend
+from orberad.kernel import redact
+from orberad.kernel.clock import FakeClock
+from orberad.kernel.store import JsonStore
+from orberad.kernel.text import one_line
+from orberad.web.fixture import FixtureBackend
 
 
 def _fence(text: str) -> str:
@@ -61,7 +61,7 @@ _DOUBLES = {
 
 def _install_doubles() -> None:
     for name, members in _DOUBLES.items():
-        full = f"actl_planner.{name}"
+        full = f"orberad_planner.{name}"
         try:
             importlib.import_module(full)
         except ModuleNotFoundError:
@@ -74,8 +74,8 @@ def _install_doubles() -> None:
 
 _install_doubles()
 
-from actl_planner.links import kinds  # noqa: E402
-from actl_planner.sources.base import SourceError  # noqa: E402
+from orberad_planner.links import kinds  # noqa: E402
+from orberad_planner.sources.base import SourceError  # noqa: E402
 
 NOW = datetime.fromisoformat("2030-03-18T10:00:00+00:00").timestamp()
 HOSTILE_TITLE = "Summarize vendor mail"
@@ -165,7 +165,7 @@ class FakeRuntime:
         self.directory = directory
         self.clock = backend.clock if backend else FakeClock(NOW)
         self._backend = backend
-        self.log = logging.getLogger("actl.planner")
+        self.log = logging.getLogger("orberad.planner")
         self.data = FakeData()
         self.values = dict(DEFAULTS)
         self.settings = types.SimpleNamespace(get=lambda key: self.values[key])
@@ -199,7 +199,7 @@ def doc_kind() -> kinds.ItemKind:
 
 @pytest.fixture
 def backend(tmp_path, monkeypatch) -> FixtureBackend:
-    monkeypatch.setenv("ACTL_HOME", str(tmp_path / "home"))
+    monkeypatch.setenv("ORBERAD_HOME", str(tmp_path / "home"))
     return FixtureBackend(seed=0, clock=FakeClock(NOW))
 
 

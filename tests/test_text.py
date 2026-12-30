@@ -1,4 +1,4 @@
-from actl_planner.data import text
+from orberad_planner.data import text
 
 
 def test_html_to_text_lists_checkboxes_and_links():

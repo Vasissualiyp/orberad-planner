@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
-import { COMMANDS, keyAction } from '../../src/actl_planner/static/lib/keys.js';
+import { COMMANDS, keyAction } from '../../src/orberad_planner/static/lib/keys.js';
 
 test('the key table, per tab', () => {
   assert.deepEqual(keyAction(']', {}), { type: 'tab', n: 1 });

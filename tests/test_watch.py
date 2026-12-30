@@ -4,14 +4,14 @@
 from __future__ import annotations
 
 import pytest
-from agentctl_core.model.lifecycle import HandoffSpec
-from agentctl_core.model.types import Actor, Event
+from orberad.model.lifecycle import HandoffSpec
+from orberad.model.types import Actor, Event
 
-from actl_planner.links import start
-from actl_planner.links.handoff import inherit_on_handoff
-from actl_planner.links.pins import Pins
-from actl_planner.links.store import Links
-from actl_planner.links.watch import EndWatcher, worker
+from orberad_planner.links import start
+from orberad_planner.links.handoff import inherit_on_handoff
+from orberad_planner.links.pins import Pins
+from orberad_planner.links.store import Links
+from orberad_planner.links.watch import EndWatcher, worker
 from test_kinds import FakeRuntime, backend, p2rt  # noqa: F401
 
 PERSON = Actor(surface="web", human=True, via="click", device="d1")

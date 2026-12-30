@@ -24,5 +24,5 @@ commands = []
 services = []
 
 [entry]
-python = "actl_planner:contributor"
-node = "actl_planner.node:contributor"
+python = "orberad_planner:contributor"
+node = "orberad_planner.node:contributor"

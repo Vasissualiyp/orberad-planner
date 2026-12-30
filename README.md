@@ -1,6 +1,6 @@
-# actl-planner
+# orberad-planner
 
-A plugin of [agentctl-core](https://github.com/Vasissualiyp/agentctl-core): your agenda, calendar and tasks beside your
+A plugin of [Orberad](https://github.com/Vasissualiyp/orberad): your agenda, calendar and tasks beside your
 agents, with items pinned to the groups they belong to.
 
 ![The agenda: agents that need you, then today's events and due tasks](docs/screenshots/agenda.png)
@@ -22,9 +22,9 @@ agents, with items pinned to the groups they belong to.
 
 ## What you need
 
-- agentctl-core 1.13 or newer (below 2).
+- Orberad 1.13 or newer (below 2).
 - A source of tasks and events. The built-in one needs the plugin
-  [command-bridge](https://github.com/Vasissualiyp/actl-command-bridge) and a program of yours (your assistant) that
+  [command-bridge](https://github.com/Vasissualiyp/orberad-command-bridge) and a program of yours (your assistant) that
   offers the areas `tasks` and `cal`, described in [docs/contract.md](docs/contract.md). The program connects whatever
   you use, for example CalDAV or Vikunja. Another plugin can add a source of its own.
 
@@ -32,43 +32,43 @@ Without a source the page says so and nothing runs.
 
 ## Install
 
-1. Install [agentctl-core](https://github.com/Vasissualiyp/agentctl-core).
+1. Install [Orberad](https://github.com/Vasissualiyp/orberad).
 2. Add the bridge, then this plugin:
 
    ```sh
-   actl plugin add https://github.com/Vasissualiyp/actl-command-bridge
-   actl plugin add https://github.com/Vasissualiyp/actl-planner
+   orberad plugin add https://github.com/Vasissualiyp/orberad-command-bridge
+   orberad plugin add https://github.com/Vasissualiyp/orberad-planner
    ```
 
-3. Name your program in `~/.config/agentctl-core/config.toml`
-   ([how the bridge runs it](https://github.com/Vasissualiyp/actl-command-bridge#configuration)):
+3. Name your program in `~/.config/orberad/config.toml`
+   ([how the bridge runs it](https://github.com/Vasissualiyp/orberad-command-bridge#configuration)):
 
    ```toml
    [plugins.command-bridge]
    command = ["my-assistant"]
    ```
 
-4. Run `actl web restart`.
-5. Open **Planner** (keys `g p`). In a terminal, `actl planner status` says which source is used.
+4. Run `orberad web restart`.
+5. Open **Planner** (keys `g p`). In a terminal, `orberad planner status` says which source is used.
 
-**From a checkout** instead of `actl plugin add`, name the directories in `config.toml`, then restart:
+**From a checkout** instead of `orberad plugin add`, name the directories in `config.toml`, then restart:
 
 ```toml
 [plugins]
-paths = ["/home/alice/src/actl-command-bridge", "/home/alice/src/actl-planner"]
+paths = ["/home/alice/src/orberad-command-bridge", "/home/alice/src/orberad-planner"]
 ```
 
 **Update, switch off, remove:**
 
 ```sh
-actl plugin update planner
-actl plugin disable planner       # and: actl plugin enable planner
-actl plugin remove planner        # keeps its settings and state; --purge deletes them
-actl web restart                # after any of these
+orberad plugin update planner
+orberad plugin disable planner       # and: orberad plugin enable planner
+orberad plugin remove planner        # keeps its settings and state; --purge deletes them
+orberad web restart                # after any of these
 ```
 
 A directory named in `paths` cannot be removed with `remove`: take it out of the file. See
-[Plugins](https://github.com/Vasissualiyp/agentctl-core/blob/main/docs/plugins.md).
+[Plugins](https://github.com/Vasissualiyp/orberad/blob/main/docs/plugins.md).
 
 ## Use it
 
@@ -99,7 +99,7 @@ comes from, where agents start, or what agents may do:
 | `agent_emails` | `false` | show attendee e-mail addresses to agents |
 | `agent_comments_per_hour` | `6` | task comments an agent may post in an hour, 0 to 60 |
 
-**Also from the web page** (a change counts from the next start of the server, `actl web restart`):
+**Also from the web page** (a change counts from the next start of the server, `orberad web restart`):
 
 | setting | default | meaning |
 |---|---|---|
@@ -131,7 +131,7 @@ comes from, where agents start, or what agents may do:
 
 ## Command line
 
-`actl planner --help` lists the subcommands: `status`, `agenda`, `cal`, `event`, `sync`, `tasks`,
+`orberad planner --help` lists the subcommands: `status`, `agenda`, `cal`, `event`, `sync`, `tasks`,
 `task`, `start`, `link`, `items`, `pin`, `unpin` and `move-items`. Inside an agent the command is
 refused.
 
@@ -153,15 +153,15 @@ Another source, another kind of item, and the events to listen to:
 
 ## Development
 
-With `agentctl-core` installed with its `dev` extra, and `actl-command-bridge` cloned beside this
-directory (or named by `ACTL_BRIDGE`):
+With `orberad` installed with its `dev` extra, and `orberad-command-bridge` cloned beside this
+directory (or named by `ORBERAD_BRIDGE`):
 
 ```sh
 python -m pytest                # every test, the browser ones too; no PYTHONPATH, nothing installed
 python -m pytest -m "not e2e"   # without the browser
 scripts/check fast              # lint, unit and JavaScript tests; PYTHON names the interpreter
 scripts/check e2e               # browser tests (Playwright); screenshots go to tests/e2e/shots
-actl plugin check .
+orberad plugin check .
 ```
 
 The tests that need the real bridge are skipped when it is missing.

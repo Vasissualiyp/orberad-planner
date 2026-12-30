@@ -1,6 +1,6 @@
 import pytest
 
-from actl_planner.testing import fake_cal, fake_state, fake_tasks, fixture_data
+from orberad_planner.testing import fake_cal, fake_state, fake_tasks, fixture_data
 
 pytestmark = pytest.mark.usefixtures("fake_state")
 
@@ -82,22 +82,22 @@ def test_a_dry_run_changes_nothing():
 
 def test_the_state_is_per_directory(tmp_path, monkeypatch):
     for name in ("a", "b"):
-        monkeypatch.setenv("ACTL_PLANNER_FAKE_STATE", str(tmp_path / name))
+        monkeypatch.setenv("ORBERAD_PLANNER_FAKE_STATE", str(tmp_path / name))
         if name == "a":
             call(fake_tasks, "done", {"id": "t104", "done": True})
     assert not call(fake_tasks, "show", {"id": "t104"})["task"]["done"]
-    monkeypatch.setenv("ACTL_FAKE_BRIDGE_STATE", str(tmp_path / "a"))
+    monkeypatch.setenv("ORBERAD_FAKE_BRIDGE_STATE", str(tmp_path / "a"))
     assert call(fake_tasks, "show", {"id": "t104"})["task"]["done"]
 
 
 def test_no_directory_no_state(monkeypatch):
-    monkeypatch.delenv("ACTL_PLANNER_FAKE_STATE", raising=False)
-    monkeypatch.delenv("ACTL_FAKE_BRIDGE_STATE", raising=False)
+    monkeypatch.delenv("ORBERAD_PLANNER_FAKE_STATE", raising=False)
+    monkeypatch.delenv("ORBERAD_FAKE_BRIDGE_STATE", raising=False)
     with pytest.raises(RuntimeError, match="temporary directory"):
         fake_state.load("tasks")
 
 
 def test_the_update_time_can_be_set(fake_state, monkeypatch):
-    monkeypatch.setenv("ACTL_PLANNER_FAKE_NOW", "2030-04-01T00:00:00+00:00")
+    monkeypatch.setenv("ORBERAD_PLANNER_FAKE_NOW", "2030-04-01T00:00:00+00:00")
     found = call(fake_tasks, "done", {"id": "t104", "done": True})
     assert found["task"]["updated"] == "2030-04-01T00:00:00+00:00"

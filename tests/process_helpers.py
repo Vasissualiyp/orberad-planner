@@ -1,4 +1,5 @@
-"""A person's command line, an agent's `actl mcp` and waiting, for the tests with a real server."""
+"""A person's command line, an agent's `orberad mcp` and waiting, for the tests with a real
+server."""
 
 from __future__ import annotations
 
@@ -10,11 +11,11 @@ import time
 from collections.abc import Callable, Mapping
 from typing import Any
 
-from agentctl_core.testing import web
+from orberad.testing import web
 
 
-def actl(env: Mapping[str, str], *args: str) -> subprocess.CompletedProcess:
-    """`actl ...` as the person runs it, also when the tests themselves run inside an agent."""
+def orberad(env: Mapping[str, str], *args: str) -> subprocess.CompletedProcess:
+    """`orberad ...` as the person runs it, also when the tests themselves run inside an agent."""
     return subprocess.run(
         [sys.executable, "-P", "-c", web.PERSON, *args],
         env={**os.environ, **env},
@@ -26,12 +27,12 @@ def actl(env: Mapping[str, str], *args: str) -> subprocess.CompletedProcess:
 
 
 class Mcp:
-    """`actl mcp` of one agent, talked to over its standard streams."""
+    """`orberad mcp` of one agent, talked to over its standard streams."""
 
     def __init__(self, env: Mapping[str, str], agent_key: str) -> None:
         self.process = subprocess.Popen(
-            [sys.executable, "-P", "-m", "agentctl_core", "mcp"],
-            env={**os.environ, **env, "ACTL_AGENT": agent_key},
+            [sys.executable, "-P", "-m", "orberad", "mcp"],
+            env={**os.environ, **env, "ORBERAD_AGENT": agent_key},
             stdin=subprocess.PIPE,
             stdout=subprocess.PIPE,
             text=True,

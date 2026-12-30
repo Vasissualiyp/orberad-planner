@@ -1,4 +1,4 @@
-"""`actl planner`: what each subcommand prints, and whom it refuses."""
+"""`orberad planner`: what each subcommand prints, and whom it refuses."""
 
 from __future__ import annotations
 
@@ -7,8 +7,8 @@ import json
 import sys
 
 import pytest
-from agentctl_core.agents import rails
-from agentctl_core.cli import main
+from orberad.agents import rails
+from orberad.cli import main
 
 from web_server import CWD
 
@@ -95,13 +95,13 @@ def test_failures_and_exit_codes(run):
 
 
 def test_an_agent_is_refused_everything(run, monkeypatch):
-    monkeypatch.setenv("ACTL_AGENT", "fake-somebody")
+    monkeypatch.setenv("ORBERAD_AGENT", "fake-somebody")
     for args in (("status",), ("tasks",), ("task", "add", "x")):
         assert "inside_agent" in run(*args, status=3)
 
 
 def test_an_item_is_called_gone_only_when_the_source_said_so():
-    from actl_planner.cli import render
+    from orberad_planner.cli import render
 
     row = {"kind": "task", "id": "t9", "title": "", "state": "gone"}
     assert render._item_line(row) == "☐ t9  (gone)"

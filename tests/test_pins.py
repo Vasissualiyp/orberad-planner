@@ -6,9 +6,9 @@ from __future__ import annotations
 from dataclasses import replace
 
 import pytest
-from agentctl_core.kernel.errors import NotFound
+from orberad.kernel.errors import NotFound
 
-from actl_planner.links.pins import CAP_PER_KIND, Pins
+from orberad_planner.links.pins import CAP_PER_KIND, Pins
 from test_kinds import NOW, backend, p2rt  # noqa: F401
 
 T101 = {"kind": "task", "id": "t101"}
@@ -67,7 +67,7 @@ def test_move_is_atomic(p2rt, registry):
 
 
 def test_total_cap(p2rt, registry, monkeypatch):
-    monkeypatch.setattr("actl_planner.links.pins.CAP_TOTAL", 2)
+    monkeypatch.setattr("orberad_planner.links.pins.CAP_TOTAL", 2)
     pin(p2rt, registry, DEMO, T101, T102)
     with pytest.raises(ValueError, match="in all"):
         pin(p2rt, registry, DOCS, T101)

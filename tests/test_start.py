@@ -4,12 +4,12 @@
 from __future__ import annotations
 
 import pytest
-from agentctl_core.kernel.errors import NotFound, Refused
-from agentctl_core.model.types import Actor
+from orberad.kernel.errors import NotFound, Refused
+from orberad.model.types import Actor
 
-from actl_planner.links import prompts, start
-from actl_planner.links.pins import Pins
-from actl_planner.links.store import Links
+from orberad_planner.links import prompts, start
+from orberad_planner.links.pins import Pins
+from orberad_planner.links.store import Links
 from test_kinds import HOSTILE_TEXT, HOSTILE_TITLE, backend, doc_kind, p2rt  # noqa: F401
 
 PERSON = Actor(surface="web", human=True, via="click", device="d1")
@@ -174,7 +174,7 @@ def test_a_failed_link_write_is_said_and_the_agent_runs(p2rt, monkeypatch):
     answer = start.start(p2rt, T101, GIVEN, PERSON)
     assert answer["card"]["ref"] and answer["link"]["links"] == {}
     assert answer["link_error"]["text"] == start.LINK_FAILED
-    from actl_planner.cli import render
+    from orberad_planner.cli import render
 
     assert start.LINK_FAILED in render.started(answer)
 
