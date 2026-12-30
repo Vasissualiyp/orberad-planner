@@ -1,0 +1,28 @@
+manifest = 1
+id = "planner"
+name = "Planner"
+version = "0.1.0"
+description = "Your agenda, calendar and tasks beside your agents, with items pinned to groups."
+license = "AGPL-3.0-or-later"
+
+[requires]
+core = ">=1.13,<2"
+
+[optional]
+command-bridge = ">=0.1,<1"
+
+[uses]
+network = []
+files = []
+programs = []
+
+[python]
+dependencies = []
+
+[system]
+commands = []
+services = []
+
+[entry]
+python = "actl_planner:contributor"
+node = "actl_planner.node:contributor"

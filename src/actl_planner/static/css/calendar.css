@@ -1,0 +1,454 @@
+/* The calendar: day and week columns, and the month. */
+.pln-cal {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.pln-cal-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s2) var(--s3);
+  padding: var(--s2) var(--s4);
+  border-bottom: 1px solid var(--border);
+}
+
+.pln-cal-nav,
+.pln-cal-views {
+  display: flex;
+  gap: var(--s1);
+}
+
+.pln-cal-views .btn[aria-pressed='true'] {
+  background: color-mix(in srgb, var(--accent) 14%, transparent);
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.pln-cal-label {
+  flex: 1;
+  min-width: 140px;
+}
+
+.pln-cal-body {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+}
+
+.pln-cal-week {
+  --gutter: 52px;
+  min-width: 0;
+}
+
+.pln-cal-top {
+  position: sticky;
+  top: 0;
+  z-index: 4;
+  display: grid;
+  grid-template-columns: var(--gutter) repeat(var(--n), minmax(0, 1fr));
+  background: var(--bg);
+  border-bottom: 1px solid var(--border-control);
+}
+
+.pln-cal-dh {
+  padding: var(--s2) var(--s1);
+  color: var(--muted);
+  font-size: var(--t-sm);
+  text-align: center;
+}
+
+.pln-cal-dh.pln-today {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.pln-cal-adl {
+  padding: var(--s1);
+  color: var(--muted);
+  font-size: var(--t-xs);
+  font-weight: 400;
+  text-align: right;
+}
+
+.pln-cal-ad {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  min-height: var(--hit);
+  padding: 2px;
+  border-left: 1px solid var(--border);
+  cursor: cell;
+}
+
+.pln-cal-scroll {
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--gutter) minmax(0, 1fr);
+  height: 1440px;
+}
+
+.pln-cal-hours {
+  position: relative;
+}
+
+.pln-cal-hours span {
+  position: absolute;
+  right: var(--s2);
+  color: var(--muted);
+  font-size: var(--t-xs);
+  font-variant-numeric: tabular-nums;
+  transform: translateY(-50%);
+}
+
+.pln-cal-cols {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  background-image: linear-gradient(var(--border) 1px, transparent 1px);
+  background-size: 100% calc(100% / 24);
+}
+
+.pln-cal-col {
+  position: relative;
+  border-left: 1px solid var(--border);
+  cursor: cell;
+}
+
+.pln-cal-col.pln-today {
+  background: color-mix(in srgb, var(--accent) 5%, transparent);
+}
+
+.pln-cal-ev {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--s1);
+  width: 100%;
+  min-width: 0;
+  min-height: 22px;
+  padding: 1px var(--s1);
+  overflow: hidden;
+  border: 1px solid var(--bg);
+  border-left: 4px solid var(--c);
+  border-radius: var(--r-sm);
+  background: color-mix(in srgb, var(--c) 24%, var(--surface));
+  color: var(--text);
+  font: inherit;
+  font-size: var(--t-xs);
+  line-height: var(--lh-xs);
+  text-align: left;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.pln-cal-ev b {
+  flex: none;
+  min-width: 14px;
+  border: 1px solid var(--c);
+  border-radius: 3px;
+  background: var(--surface);
+  font-size: 10px;
+  text-align: center;
+}
+
+.pln-cal-ev small {
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.pln-cal-title {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.pln-cal-allday {
+  flex: none;
+  min-height: var(--hit);
+}
+
+.pln-cal-timed {
+  position: absolute;
+  align-content: flex-start;
+  align-items: center;
+  flex-wrap: wrap;
+  padding-top: 2px;
+}
+
+.pln-cal-timed .pln-cal-title {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.pln-cal-timed.pln-short {
+  flex-wrap: nowrap;
+}
+
+.pln-cal-timed.pln-short .pln-cal-title {
+  white-space: nowrap;
+}
+
+.pln-cal-ev.pln-cancelled {
+  opacity: 0.65;
+}
+
+.pln-cal-ev.pln-sel {
+  border-color: var(--accent);
+  border-left-color: var(--c);
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+
+.pln-cal-ev[data-movable] {
+  touch-action: none;
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+/* the lower edge: pulled to change when the event ends */
+.pln-cal-handle {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 6px;
+  cursor: ns-resize;
+  touch-action: none;
+}
+
+.pln-cal-timed:hover .pln-cal-handle,
+.pln-cal-sizing .pln-cal-handle {
+  background: color-mix(in srgb, var(--c) 70%, transparent);
+}
+
+@media (pointer: coarse) {
+  .pln-cal-handle {
+    display: none;
+  }
+
+  .pln-cal-ev.pln-sel .pln-cal-handle {
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    height: 12px;
+    background: none;
+  }
+
+  .pln-cal-ev.pln-sel .pln-cal-handle::after {
+    content: '';
+    width: 40px;
+    height: 4px;
+    margin-bottom: 3px;
+    border-radius: var(--r-full);
+    background: var(--accent);
+  }
+}
+
+.pln-cal-now {
+  position: absolute;
+  right: 0;
+  left: 0;
+  z-index: 2;
+  height: 0;
+  border-top: 2px solid var(--danger);
+  pointer-events: none;
+}
+
+/* the events known so far, until the answer for the new range is there */
+.pln-cal-body[aria-busy='true'] .pln-cal-ev {
+  opacity: 0.6;
+}
+.pln-cal-month {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+}
+
+.pln-cal-dow {
+  padding: var(--s2);
+  color: var(--muted);
+  font-size: var(--t-sm);
+  text-align: center;
+  border-bottom: 1px solid var(--border);
+}
+
+.pln-cal-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  min-height: 112px;
+  padding: 3px;
+  border-right: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  cursor: cell;
+}
+
+.pln-cal-cell.pln-out {
+  background: var(--surface-2);
+}
+
+.pln-cal-dn,
+.pln-cal-more {
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: var(--t-sm);
+  cursor: pointer;
+}
+
+.pln-cal-dn {
+  align-self: flex-start;
+  min-width: 26px;
+  min-height: 26px;
+  border-radius: var(--r-full);
+}
+
+.pln-cal-cell.pln-today .pln-cal-dn {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.pln-cal-more {
+  color: var(--muted);
+  text-align: left;
+}
+
+.pln-cal-lifted {
+  opacity: 0.35;
+}
+
+.pln-cal-moving {
+  cursor: grabbing;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.pln-cal-float {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 60;
+  display: flex;
+  flex-direction: column;
+  max-width: 240px;
+  padding: var(--s1) var(--s2);
+  border: 1px solid var(--accent);
+  border-radius: var(--r-md);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  font-size: var(--t-sm);
+  pointer-events: none;
+}
+
+.pln-cal-float b {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pln-cal-float small {
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+
+.pln-cal-drop,
+.pln-cal-ghost {
+  position: absolute;
+  right: 2px;
+  left: 2px;
+  z-index: 3;
+  border-radius: var(--r-sm);
+  background: color-mix(in srgb, var(--accent) 22%, transparent);
+  pointer-events: none;
+}
+
+.pln-cal-drop {
+  border: 2px dashed var(--accent);
+}
+
+.pln-cal-ghost {
+  border-left: 3px solid var(--accent);
+}
+
+.pln-cal-over {
+  outline: 2px dashed var(--accent);
+  outline-offset: -3px;
+}
+
+@media (max-width: 719px) {
+  .pln-cal-head {
+    padding: var(--s2) var(--s3);
+  }
+
+  /* arrows and views first; the date shares the second row with Calendars and Sync */
+  .pln-cal-label {
+    order: 1;
+    flex: 1 1 130px;
+    min-width: 0;
+  }
+
+  .pln-cal-head > .btn {
+    order: 2;
+  }
+
+  .pln-cal-views {
+    margin-left: auto;
+  }
+
+  .pln-cal-adl {
+    padding: var(--s1) 2px;
+    white-space: nowrap;
+  }
+
+  .pln-cal-week {
+    --gutter: 44px;
+  }
+
+  .pln-cal-cell {
+    min-height: 80px;
+    padding: 1px;
+  }
+
+  .pln-cal-dn,
+  .pln-cal-more {
+    align-self: stretch;
+    min-height: var(--hit);
+    padding: 0;
+  }
+
+  /* the button keeps its size for a finger; the mark of today is a circle inside it */
+  .pln-cal-cell.pln-today .pln-cal-dn {
+    background: radial-gradient(circle closest-side, var(--accent) 70%, transparent 72%);
+  }
+
+  .pln-cal-more {
+    font-size: var(--t-xs);
+    text-align: center;
+    white-space: nowrap;
+  }
+
+  .pln-cal-inmonth {
+    min-height: 16px;
+    padding: 0 1px;
+    border-left-width: 2px;
+    pointer-events: none;
+  }
+
+  .pln-cal-inmonth .pln-cal-title {
+    text-overflow: clip;
+  }
+
+  .pln-cal-inmonth small,
+  .pln-cal-inmonth b {
+    display: none;
+  }
+
+  .pln-cal-dow {
+    padding: var(--s1) 0;
+  }
+}

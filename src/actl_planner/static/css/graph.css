@@ -1,0 +1,100 @@
+/* Pinned items: the pills on the graph, their list on the Groups page and in a sheet. */
+.pln-gitems {
+  pointer-events: none;
+}
+
+.pln-gitems.pln-dim {
+  opacity: 0.3;
+}
+
+.pln-gi {
+  pointer-events: all;
+  cursor: pointer;
+  font-size: 11px;
+}
+
+.pln-gi-bg {
+  fill: var(--surface);
+  stroke: var(--border-control);
+  stroke-width: 1px;
+  vector-effect: non-scaling-stroke;
+}
+
+.pln-gi-t {
+  fill: var(--text);
+  font-weight: 600;
+  text-anchor: middle;
+  dominant-baseline: central;
+  pointer-events: none;
+}
+
+.pln-gi:focus {
+  outline: none; /* the pill's own border shows the focus */
+}
+
+.pln-gi:hover .pln-gi-bg,
+.pln-gi:focus-visible .pln-gi-bg {
+  stroke: var(--accent);
+  stroke-width: 2px;
+}
+
+.pln-gi.pln-k-event .pln-gi-bg {
+  stroke: var(--accent);
+}
+
+.pln-gi.pln-od .pln-gi-bg {
+  stroke: var(--danger);
+  stroke-width: 1.6px;
+}
+
+.pln-gi.pln-od .pln-gi-t {
+  fill: var(--danger);
+}
+
+.pln-gi-more .pln-gi-bg,
+.pln-gi-agg .pln-gi-bg {
+  fill: var(--surface-2);
+}
+
+.pln-drag {
+  max-width: 240px;
+  padding: var(--s1) var(--s3);
+  overflow: hidden;
+  border: 1px solid var(--accent);
+  border-radius: var(--r-full);
+  background: var(--surface);
+  color: var(--text);
+  font-size: var(--t-sm);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pln-section-items,
+.pln-section-items .pln-rows {
+  width: 100%;
+  min-width: 0;
+}
+
+.pln-count {
+  margin: var(--s1) 0;
+  font-size: var(--t-sm);
+}
+
+.pln-glyph {
+  flex: none;
+  width: 18px;
+  color: var(--muted);
+  text-align: center;
+}
+
+.pln-fold-past summary {
+  min-height: var(--hit);
+  color: var(--muted);
+  font-size: var(--t-sm);
+  line-height: var(--hit);
+  cursor: pointer;
+}
+
+.pln-toast-start {
+  margin-left: var(--s2);
+}
